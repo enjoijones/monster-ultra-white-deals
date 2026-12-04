@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "offers": [
+    {
+      "retailer": "Penny",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.88,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: Penny",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Angebote/Monster-Energy",
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-12"
+    },
     {
       "retailer": "Lidl",
       "product": "Monster Energy (Sorte nicht angegeben)",
@@ -12,6 +24,18 @@
       "url": "https://www.kaufda.de/Angebote/Monster-Energy",
       "validFrom": "2026-12-07",
       "validUntil": "2026-12-12"
+    },
+    {
+      "retailer": "PENNY",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.88,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Angebotsübersicht Amberg; Filialteilnahme und regionale Preisabweichungen prüfen; Händler: PENNY",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Amberg-Oberpf/Angebote/Energydrink",
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-05"
     },
     {
       "retailer": "Lidl",
