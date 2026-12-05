@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "offers": [
     {
-      "retailer": "Penny",
+      "retailer": "Lidl",
       "product": "Monster Energy (Sorte nicht angegeben)",
-      "price": 0.88,
+      "price": 0.75,
       "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
-      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: Penny",
+      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: Lidl",
       "verification": "unverified",
       "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
       "url": "https://www.kaufda.de/Angebote/Monster-Energy",
@@ -14,11 +14,11 @@
       "validUntil": "2026-12-12"
     },
     {
-      "retailer": "Lidl",
+      "retailer": "Penny",
       "product": "Monster Energy (Sorte nicht angegeben)",
-      "price": 0.75,
+      "price": 0.88,
       "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
-      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: Lidl",
+      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: Penny",
       "verification": "unverified",
       "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
       "url": "https://www.kaufda.de/Angebote/Monster-Energy",
