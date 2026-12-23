@@ -99,13 +99,13 @@ def parse_validity(text: str, today: date, kind: str) -> tuple[date, date]:
         return start, start + timedelta(days=6)
     if kind == "kaufda_area":
         date_ranges = re.findall(
-            r"(?:Mo\.\s*)?(\d{1,2}\.\d{1,2}\.)\s*-\s*(?:Sa\.\s*)?(\d{1,2}\.\d{1,2}\.\d{4})",
+            r"(\d{1,2}\.\d{1,2}\.)\s*-\s*(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\.\s*)?(\d{1,2}\.\d{1,2}\.\d{4})",
             text,
             flags=re.IGNORECASE,
         )
         for start_text, end_text in date_ranges:
-            start = parse_date(start_text, today.year)
             end = parse_date(end_text, today.year)
+            start = parse_date(start_text, end.year)
             if start.month > end.month:
                 start = start.replace(year=start.year - 1)
             if 0 <= (end - start).days <= 14 and start <= today <= end:
@@ -145,14 +145,14 @@ def find_retailer_window(
     for match in reversed(headers):
         section = text[match.end() : match.end() + 350]
         date_match = re.search(
-            r"(\d{1,2}\.\d{1,2}\.)\s*-\s*(?:Sa\.\s*)?(\d{1,2}\.\d{1,2}\.\d{4})",
+            r"(\d{1,2}\.\d{1,2}\.)\s*-\s*(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\.\s*)?(\d{1,2}\.\d{1,2}\.\d{4})",
             section,
             flags=re.IGNORECASE,
         )
         if not date_match:
             continue
-        start = parse_date(date_match.group(1), today.year)
         end = parse_date(date_match.group(2), today.year)
+        start = parse_date(date_match.group(1), end.year)
         if start.month > end.month:
             start = start.replace(year=start.year - 1)
         if 0 <= (end - start).days <= 14:
@@ -227,15 +227,24 @@ def parse_monster_candidates(
             continue
         after_product = text[match.start() : match.start() + 260]
         if source["kind"] == "kaufda_monster":
-            card = re.search(
-                r"(?:Energy\s*Drink|Energydrink) von Monster für\s*([0-9][,.][0-9]{2})\s*€\s*bei\s+(Netto Marken-Discount|Netto mit dem Scottie|E\s*center|ALDI\s*SÜD|Getränke Hoffmann|REWE|Kaufland|Penny|Lidl|EDEKA|diska|GLOBUS|Norma|Müller|nahkauf)\s*im Angebot",
-                section,
-                flags=re.IGNORECASE,
-            )
+            shops = r"(Netto Marken-Discount|Netto mit dem Scottie|E\s*center|ALDI\s*SÜD|Getränke Hoffmann|REWE|Kaufland|Penny|Lidl|EDEKA|diska|GLOBUS|Norma|Müller|nahkauf)"
+            product = r"(?:Energy\s*Drink|Energydrink)(?:\s+Angebote)? von Monster(?:\s+Energy)?"
+            amount = r"([0-9][,.][0-9]{2})\s*€"
+            card = None
+            for pattern_text, price_group, shop_group in (
+                (rf"{product} für\s*{amount}\s*bei\s+{shops}", 1, 2),
+                (rf"{product} bei\s+{shops}\b[^€]{{0,60}}?\bfür\s*{amount}", 2, 1),
+            ):
+                for hit in re.finditer(pattern_text, text, flags=re.IGNORECASE):
+                    if hit.start() <= match.start() < hit.end():
+                        card = hit
+                        break
+                if card:
+                    break
             if not card:
                 continue
-            price = float(card.group(1).replace(",", "."))
-            retailer = card.group(2)
+            price = float(card.group(price_group).replace(",", "."))
+            retailer = card.group(shop_group)
             retailer_window = find_retailer_window(text, retailer, match.start(), today)
             if not retailer_window:
                 continue
@@ -309,7 +318,7 @@ def main() -> int:
             successful.add(source["retailer"])
             print(f"{source['retailer']}: Quelle geprüft, {len(offers)} Treffer.")
         except (URLError, TimeoutError, RuntimeError, ValueError) as exc:
-            failed.add(source["retailer"])
+            failed.add(source["url"])
             print(f"{source['retailer']}: Quelle nicht auswertbar ({exc}).", file=sys.stderr)
 
     if not successful:
@@ -318,10 +327,9 @@ def main() -> int:
     # Keep still-valid old deals for sources that failed this run; replace data
     # only for sources that were actually read successfully.
     for offer in previous.get("offers", []):
-        retailer = offer.get("retailer", "")
         next_week_end = today + timedelta(days=(7 - today.weekday()) + 6)
         if (
-            retailer in failed
+            offer.get("url") in failed
             and offer.get("validUntil", "") >= today.isoformat()
             and offer.get("validFrom", "") <= next_week_end.isoformat()
         ):
