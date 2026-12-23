@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261101-1" />
-    <script src="app.js?v=20261101-2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261223-1" />
+    <script src="app.js?v=20261223-1" defer></script>
   </head>
   <body>
     <main id="access-gate" class="access-gate" aria-labelledby="access-title">
@@ -27,59 +27,32 @@
     </main>
     <div class="page-shell" hidden>
       <header class="topbar">
-        <a class="brand" href="#start" aria-label="Ultra White Deals Startseite">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span>ULTRA<span class="brand-light">WHITE</span><small>DEALS</small></span>
-        </a>
-        <nav aria-label="Hauptnavigation">
-          <a href="#angebote">Angebote</a>
-        </nav>
-        <a class="nav-cta" href="#angebote">Deals entdecken <span aria-hidden="true">↗</span></a>
+        <span class="brand">ULTRA<span>WHITE</span> DEALS</span>
       </header>
 
       <main id="start">
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="pulse-dot"></span> DEIN WOCHENUPDATE</div>
-            <h1 id="hero-title">Monstermäßig<br /><span>geiler Scheiß.</span></h1>
-            <a class="button button-bright" href="#angebote">Angebote ansehen <span aria-hidden="true">↓</span></a>
-            <div class="hero-note"><span class="mini-check">✓</span> Aktuell. Übersichtlich. Ultra.</div>
-          </div>
-          <div class="can-scene" aria-label="Monster Ultra White Dose Illustration" role="img">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="can-shadow"></div>
-            <div class="can">
-              <div class="can-top"></div><div class="can-rim"></div>
-              <div class="claw claw-one"></div><div class="claw claw-two"></div><div class="claw claw-three"></div>
-              <div class="can-flavor">ULTRA<br /><strong>WHITE</strong></div>
-              <div class="can-bottom"></div>
-            </div>
-          </div>
-          <div class="hero-index"><span>01</span><i></i> WEEKLY DROP</div>
-        </section>
-
         <section class="offers-section" id="angebote" aria-labelledby="offers-title">
           <div class="section-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> FRISCH GESAMMELT</div><h2 id="offers-title">Angebote der Woche<span class="lime">.</span></h2></div>
-            <div class="week-label"><span class="calendar-icon" aria-hidden="true">▦</span><span id="week-label">Wird geladen …</span></div>
+            <h2 id="offers-title">Angebote der Woche</h2>
+            <div class="week-label"><span id="week-label">Wird geladen …</span></div>
           </div>
           <div id="offers-grid" class="offers-grid" aria-live="polite">
             <div class="loading-card">Angebote werden geladen …</div>
           </div>
           <div class="next-week-panel" aria-labelledby="next-week-title">
             <div class="section-heading next-week-heading">
-              <div><div class="eyebrow"><span class="eyebrow-line"></span> VORSCHAU</div><h2 id="next-week-title">Nächste Woche<span class="lime">.</span></h2></div>
-              <div class="week-label"><span class="calendar-icon" aria-hidden="true">▦</span><span id="next-week-label">Wird geladen …</span></div>
+              <h2 id="next-week-title">Nächste Woche</h2>
+              <div class="week-label"><span id="next-week-label">Wird geladen …</span></div>
             </div>
             <div id="upcoming-grid" class="offers-grid" aria-live="polite">
               <div class="loading-card">Vorschau wird geladen …</div>
             </div>
           </div>
-          <p class="fine-print">Preise und Verfügbarkeit können je nach Markt und Region variieren. Bitte prüfe die Angaben direkt beim Anbieter.</p>
+          <p class="fine-print">Preise je 0,5-l-Dose. Ob es Ultra White gibt, ist nur bei markierten Angeboten bestätigt. Preise und Verfügbarkeit können je nach Markt und Region variieren. Bitte prüfe die Angaben direkt beim Anbieter.</p>
         </section>
 
       </main>
-      <footer><a class="brand footer-brand" href="#start"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>ULTRA<span class="brand-light">WHITE</span><small>DEALS</small></span></a><span>Dies ist ein privates, nicht kommerzielles Projekt für den persönlichen Gebrauch. Es ist nicht als öffentliches Angebot bestimmt.</span><a href="#start">Zurück nach oben ↑</a></footer>
+      <footer>Privates, nicht kommerzielles Projekt.</footer>
     </div>
   </body>
 </html>

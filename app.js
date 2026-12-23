@@ -55,30 +55,24 @@ function makeOfferCard(offer) {
   retailerName.textContent = offer.retailer;
   retailer.append(mark, retailerName);
   top.append(retailer);
-  if (offer.badge) {
+  if (offer.verification === "confirmed") {
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = offer.badge;
+    badge.textContent = "Ultra White";
     top.append(badge);
   }
   const bottom = document.createElement("div");
   bottom.className = "offer-bottom";
   const detail = document.createElement("div");
-  const product = document.createElement("div");
-  product.className = "offer-product";
-  product.textContent = offer.product || "Monster Energy Ultra White";
   const price = document.createElement("div");
   price.className = "offer-price";
   price.textContent = euro.format(offer.price);
-  const unit = document.createElement("div");
-  unit.className = "offer-unit";
-  unit.textContent = [offer.size, offer.regionValidity || offer.location].filter(Boolean).join(" · ");
   const validity = document.createElement("div");
   validity.className = "offer-validity";
   const from = formatDate(offer.validFrom);
   const until = formatDate(offer.validUntil);
-  validity.textContent = from && until ? `Gültig: ${from}–${until}` : from ? `Gültig ab ${from}` : until ? `Gültig bis ${until}` : "Gültigkeitszeitraum nicht angegeben";
-  detail.append(product, price, unit, validity);
+  validity.textContent = from && until ? `${from.slice(0, 6)} – ${until.slice(0, 6)}` : from ? `Gültig ab ${from}` : until ? `Gültig bis ${until}` : "Gültigkeitszeitraum nicht angegeben";
+  detail.append(price, validity);
   bottom.append(detail);
   const sourceUrl = safeSourceUrl(offer.url);
   if (sourceUrl) {
@@ -88,7 +82,7 @@ function makeOfferCard(offer) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.setAttribute("aria-label", `Quelle für das Angebot bei ${offer.retailer} öffnen`);
-    link.textContent = "Quelle öffnen ↗";
+    link.textContent = "↗";
     bottom.append(link);
   }
   card.append(top, bottom);
@@ -135,12 +129,12 @@ async function loadOffers() {
 function renderOfferGroup(grid, offers, emptyTitle, emptyText) {
   grid.replaceChildren();
   if (offers.length) {
-    offers.forEach((offer) => grid.append(makeOfferCard(offer)));
+    [...offers].sort((a, b) => a.price - b.price).forEach((offer) => grid.append(makeOfferCard(offer)));
     return;
   }
   const empty = document.createElement("div");
   empty.className = "empty-card";
-  empty.innerHTML = `<div class="empty-symbol" aria-hidden="true">✳</div><strong>${emptyTitle}</strong>${emptyText}`;
+  empty.innerHTML = `<strong>${emptyTitle}</strong>${emptyText}`;
   grid.append(empty);
 }
 
