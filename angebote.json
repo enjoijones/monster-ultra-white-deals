@@ -1,4 +1,89 @@
 {
   "updatedAt": "2026-12-23",
-  "offers": []
+  "offers": [
+    {
+      "retailer": "Netto Marken-Discount",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.77,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: Netto Marken-Discount",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Angebote/Monster-Energy",
+      "validFrom": "2026-12-28",
+      "validUntil": "2027-01-02"
+    },
+    {
+      "retailer": "E center",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.89,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: E center",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Angebote/Monster-Energy",
+      "validFrom": "2026-12-20",
+      "validUntil": "2026-12-24"
+    },
+    {
+      "retailer": "EDEKA",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.89,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Händlerangebot; lokale Teilnahme und Preise können abweichen; Händler: EDEKA",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Angebote/Monster-Energy",
+      "validFrom": "2026-12-20",
+      "validUntil": "2026-12-24"
+    },
+    {
+      "retailer": "EDEKA",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.88,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Angebotsübersicht Amberg; Filialteilnahme und regionale Preisabweichungen prüfen; Händler: EDEKA",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Amberg-Oberpf/Angebote/Energydrink",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24"
+    },
+    {
+      "retailer": "E center",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.88,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Angebotsübersicht Amberg; Filialteilnahme und regionale Preisabweichungen prüfen; Händler: E center",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Amberg-Oberpf/Angebote/Energydrink",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24"
+    },
+    {
+      "retailer": "diska",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.88,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Angebotsübersicht Amberg; Filialteilnahme und regionale Preisabweichungen prüfen; Händler: diska",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Amberg-Oberpf/Angebote/Energydrink",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24"
+    },
+    {
+      "retailer": "PENNY",
+      "product": "Monster Energy (Sorte nicht angegeben)",
+      "price": 0.88,
+      "size": "0,5 l Dose (aus Grundpreis abgeleitet)",
+      "regionValidity": "kaufDA-Angebotsübersicht Amberg; Filialteilnahme und regionale Preisabweichungen prüfen; Händler: PENNY",
+      "verification": "unverified",
+      "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
+      "url": "https://www.kaufda.de/Amberg-Oberpf/Angebote/Energydrink",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24"
+    }
+  ]
 }
