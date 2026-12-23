@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFERS_FILE = ROOT / "angebote.json"
+MANUAL_FILE = ROOT / "manuell.json"
 SOURCES = [
     {
         "retailer": "Kaufland, Krötenseestraße 1",
@@ -297,6 +298,19 @@ def load_previous() -> dict:
         return {"updatedAt": None, "offers": []}
 
 
+def load_manual(today: date) -> list[dict]:
+    """Hand-entered offers that the sources miss; expired ones are skipped."""
+    if not MANUAL_FILE.exists():
+        return []
+    try:
+        entries = json.loads(MANUAL_FILE.read_text(encoding="utf-8"))
+        required = {"retailer", "product", "price", "validFrom", "validUntil"}
+        return [o for o in entries if required <= o.keys() and o["validUntil"] >= today.isoformat()]
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"manuell.json nicht lesbar ({exc}).", file=sys.stderr)
+        return []
+
+
 def main() -> int:
     today = datetime.now(ZoneInfo("Europe/Berlin")).date()
     previous = load_previous()
@@ -334,6 +348,8 @@ def main() -> int:
             and offer.get("validFrom", "") <= next_week_end.isoformat()
         ):
             found.append(offer)
+
+    found.extend(load_manual(today))
 
     unique: dict[tuple[str, float, str, str, str], dict] = {}
     for offer in found:
