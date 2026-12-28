@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "offers": [
     {
       "retailer": "Netto Marken-Discount",
@@ -22,8 +22,8 @@
       "verification": "unverified",
       "badge": "SORTENANGEBOT NICHT BESTÄTIGT",
       "url": "https://www.kaufda.de/Amberg-Oberpf/Angebote/Energydrink",
-      "validFrom": "2026-12-18",
-      "validUntil": "2026-12-27"
+      "validFrom": "2026-12-28",
+      "validUntil": "2027-01-02"
     }
   ]
 }
